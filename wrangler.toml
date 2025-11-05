@@ -1,0 +1,23 @@
+name = "VantelHeart E-commerce Platform"
+compatibility_date = "2023-12-01"
+
+[env.production]
+NODE_ENV = "production"
+
+[[env.production.vars]]
+DATABASE_URL = "postgresql://postgres:[password]@db.[project-ref].supabase.co:5432/postgres"
+NEXTAUTH_URL = "https://vantelheart.pages.dev"
+NEXTAUTH_SECRET = "your-production-nextauth-secret"
+STRIPE_SECRET_KEY = "sk_live_your-stripe-secret-key"
+SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
+CLOUDINARY_CLOUD_NAME = "your-cloudinary-cloud-name"
+CLOUDINARY_API_KEY = "your-cloudinary-api-key"
+CLOUDINARY_API_SECRET = "your-cloudinary-api-secret"
+
+[build]
+command = "npm run build"
+cwd = "."
+watch = ["src/**/*", "prisma/**/*"]
+
+[build.environment_variables]
+NODE_VERSION = "18"
